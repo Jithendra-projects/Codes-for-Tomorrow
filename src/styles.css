@@ -1,0 +1,206 @@
+/* === VS Code Style File Explorer === */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+}
+
+.App {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  background-color: #252526;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+h3 {
+  margin: 0;
+  background-color: #333333;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #3c3c3c;
+}
+
+/* --- Folder --- */
+.folder {
+  margin-left: 8px;
+}
+
+.folder-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  color: #d4d4d4;
+}
+
+.folder-name:hover {
+  background-color: #2a2d2e;
+}
+
+.folder-name svg {
+  color: #dcb67a; /* yellow folder icon */
+}
+
+.folder-contents {
+  margin-left: 16px;
+  border-left: 1px solid #2a2d2e;
+  padding-left: 8px;
+  margin-top: 3px;
+}
+
+/* --- File --- */
+.file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  margin-left: 10px;
+  border-radius: 4px;
+  color: #cccccc;
+  transition: background-color 0.15s ease;
+}
+
+.file:hover {
+  background-color: #2a2d2e;
+  color: #ffffff;
+}
+
+.file svg {
+  color: #5ca9f7; /* light blue file icon */
+}
+
+/* --- Scrollbar --- */
+.file-explorer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.file-explorer::-webkit-scrollbar-thumb {
+  background-color: #3c3c3c;
+  border-radius: 4px;
+}
+
+.file-explorer::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+.chevron {
+  font-size: 16px;
+  color: #cccccc;
+}
+
+.chevron-placeholder {
+  display: inline-block;
+  width: 16px;
+}
+
+/* === Phase 2: Right Panel & Actions === */
+
+.explorer-preview-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+}
+
+/* Left sidebar (File Explorer) */
+.file-explorer {
+  width: 250px;
+  background-color: #252526;
+  padding: 8px 12px;
+  overflow-y: auto;
+  border-right: 1px solid #3c3c3c;
+  flex-shrink: 0;
+}
+
+/* Right panel (File Preview) */
+.file-preview {
+  flex: 1;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.file-preview h4 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* --- Folder & File Action Icons --- */
+.folder-actions,
+.file-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.folder-actions svg,
+.file-actions svg {
+  cursor: pointer;
+  color: #999;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.folder-actions svg:hover,
+.file-actions svg:hover {
+  color: #fff;
+}
+
+/* --- Selected Highlight --- */
+.selected {
+  background-color: #094771;
+  color: #ffffff;
+}
+
+/* === Responsive CSS === */
+@media (max-width: 1024px) {
+  .file-explorer {
+    width: 200px; /* slightly narrower on smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .explorer-preview-container {
+    flex-direction: column; /* stack sidebar and preview vertically */
+  }
+
+  .file-explorer {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #3c3c3c;
+  }
+
+  .file-preview {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  h3 {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .file-preview {
+    padding: 12px;
+  }
+}
